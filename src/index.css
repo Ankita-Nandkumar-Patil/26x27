@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F5F0;
+  --color-thermal: #FDFBF7;
+  --color-bond: #FAF6EB;
+  --color-ink: #111111;
+  --color-marigold: #FFB703;
+  --color-teal-stamp: #0D6E6E;
+  --color-crimson: #D90429;
+  --color-stamp-blue: #1D4ED8;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color: #111111;
+  background-color: #F7F5F0;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #F7F5F0;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Neo-Brutalist Surfaces */
+.brutal-card {
+  background-color: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+}
+
+.brutal-card-sm {
+  background-color: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.brutal-btn {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0px #111111;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.brutal-pill {
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0px #111111;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.brutal-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111111;
+}
+
+.brutal-input {
+  background-color: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0px #111111;
+  outline: none;
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+
+.brutal-input:focus {
+  box-shadow: 4px 4px 0px #111111;
+}
+
+/* Thermal Receipt Paper & Serrated Edges */
+.thermal-paper {
+  background-color: #FDFBF7;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.receipt-zig-top {
+  height: 12px;
+  width: 100%;
+  background:
+    linear-gradient(-45deg, #FDFBF7 6px, transparent 0),
+    linear-gradient(45deg, #FDFBF7 6px, transparent 0);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.receipt-zig-bottom {
+  height: 12px;
+  width: 100%;
+  background:
+    linear-gradient(135deg, #FDFBF7 6px, transparent 0),
+    linear-gradient(-135deg, #FDFBF7 6px, transparent 0);
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+/* Dotted leader line for thermal receipts */
+.dotted-leader {
+  flex: 1 1 auto;
+  border-bottom: 1.5px dotted rgba(17, 17, 17, 0.45);
+  margin: 0 6px 4px 6px;
+  min-width: 16px;
+}
+
+/* Warm cream textured Indian Non-Judicial e-Stamp bond paper */
+.bond-paper {
+  background-color: #FAF6EB;
+  background-image:
+    radial-gradient(rgba(13, 110, 110, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(13, 110, 110, 0.035) 0%, transparent 18%, transparent 82%, rgba(13, 110, 110, 0.04) 100%);
+  background-size: 12px 12px, 100% 100%;
+}
+
+/* 9:16 Marigold Story poster dot-grid background */
+.story-poster-bg {
+  background-color: #FFB703;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Hero gentle float animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: float 4.6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 5.2s ease-in-out 0.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delayed {
+    animation: none;
+  }
+}
