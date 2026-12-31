@@ -282,7 +282,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
           />
         </div>
 
-        {/* 6 Habit Rows */}
+        {/* Habit Rows */}
         <div className="space-y-4">
           {HABIT_ROWS.map((row) => (
             <div key={row.id}>
@@ -291,7 +291,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
                   {row.title}
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              <div className={`grid gap-1.5 sm:gap-2 ${row.options.length > 3 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-3'}`}>
                 {row.options.map((opt) => {
                   const active = selections[row.id] === opt.id;
                   return (
@@ -302,16 +302,16 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
                       whileHover={{ y: -2 }}
                       whileTap={{ x: 2, y: 2, scale: 0.98 }}
                       transition={SPRING_BUTTON}
-                      className={`cursor-pointer px-2 py-2 text-left border-2 border-[#111111] transition-colors ${
+                      className={`cursor-pointer px-2 py-2 text-left border-2 border-[#111111] transition-colors min-w-0 ${
                         active
                           ? 'bg-[#FFB703] text-[#111111] shadow-[2px_2px_0px_#111111]'
                           : 'bg-[#FDFBF7] text-[#111111] shadow-[3px_3px_0px_#111111] hover:bg-[#FFB703]/20'
                       }`}
                     >
-                      <div className="text-[11px] sm:text-xs font-bold leading-tight">
+                      <div className="text-[11px] sm:text-xs font-bold leading-tight break-words">
                         {opt.label}
                       </div>
-                      <div className="font-mono text-[9.5px] sm:text-[10px] opacity-80 mt-0.5 leading-tight">
+                      <div className="font-mono text-[9.5px] sm:text-[10px] opacity-80 mt-0.5 leading-tight break-words">
                         {opt.value}
                       </div>
                     </motion.button>

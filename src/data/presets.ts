@@ -10,7 +10,7 @@ export interface HabitRow {
   id: string;
   title: string;
   receiptLabel: string;
-  options: [HabitOption, HabitOption, HabitOption];
+  options: HabitOption[];
 }
 
 export interface CustomHabit {
@@ -36,14 +36,14 @@ export const HABIT_ROWS: HabitRow[] = [
         id: 'gym-1',
         label: 'Paid & Ghosted',
         value: '1 DAY / WK',
-        receiptValue: '1 DAY / WK',
+        receiptValue: 'PAID DONATION',
         chaosWeight: 1,
       },
       {
         id: 'gym-2',
         label: 'Kal Se Pakka',
         value: '0 DAYS / WK',
-        receiptValue: '0 DAYS / WK',
+        receiptValue: '0 DAYS (STREAK INTACT)',
         chaosWeight: 2,
       },
     ],
@@ -71,7 +71,7 @@ export const HABIT_ROWS: HabitRow[] = [
         id: 'reels-2',
         label: 'Thumb Athlete',
         value: '3.5+ HRS / DAY',
-        receiptValue: '3.5+ HRS / DAY',
+        receiptValue: 'THUMB MARATHON',
         chaosWeight: 2,
       },
     ],
@@ -85,50 +85,64 @@ export const HABIT_ROWS: HabitRow[] = [
         id: 'drinks-0',
         label: 'Zero / Mocktails',
         value: '0 DRINKS / WK',
-        receiptValue: '0 DRINKS / WK',
+        receiptValue: 'HOLY HYDRATION',
         chaosWeight: 0,
       },
       {
         id: 'drinks-1',
         label: 'Social Sips',
         value: '1–2 NIGHTS / MONTH',
-        receiptValue: '1–2 NIGHTS / MO',
+        receiptValue: 'SOCIAL SIPPER',
         chaosWeight: 0,
       },
       {
         id: 'drinks-2',
         label: 'Weekend Hangouts',
         value: '1–2 NIGHTS / WK',
-        receiptValue: '1–2 NIGHTS / WK',
+        receiptValue: 'WEEKEND POUR DECISIONS',
         chaosWeight: 1,
       },
     ],
   },
   {
-    id: 'study',
-    title: 'Study / Upskill',
-    receiptLabel: 'STUDY / UPSKILL',
+    id: 'work',
+    title: 'Work / Hustle',
+    receiptLabel: 'WORK / HUSTLE',
     options: [
       {
-        id: 'study-0',
-        label: 'Locked In',
-        value: '1 HR / DAY',
-        receiptValue: '1 HR / DAY',
+        id: 'work-0',
+        label: 'Locked In & Grinding',
+        value: 'LOCKED IN & GRINDING',
+        receiptValue: 'LOCKED IN & GRINDING',
         chaosWeight: 0,
       },
       {
-        id: 'study-1',
-        label: 'Last-Minute Panic',
-        value: 'WEEKEND PANIC',
-        receiptValue: 'WEEKEND PANIC',
+        id: 'work-1',
+        label: 'Meeting Survivor',
+        value: 'MEETING SURVIVOR',
+        receiptValue: 'MEETING SURVIVOR',
         chaosWeight: 1,
       },
       {
-        id: 'study-2',
-        label: '47 Tabs Open',
-        value: '0 MINS / DAY',
-        receiptValue: '0 MINS / DAY',
+        id: 'work-2',
+        label: 'Pretending to Work',
+        value: 'PRETENDING TO WORK',
+        receiptValue: 'PRETENDING TO WORK',
         chaosWeight: 2,
+      },
+      {
+        id: 'work-3',
+        label: 'Side Project Graveyard',
+        value: 'SIDE PROJECT GRAVEYARD',
+        receiptValue: 'SIDE PROJECT GRAVEYARD',
+        chaosWeight: 2,
+      },
+      {
+        id: 'work-4',
+        label: '9 to 5 + Overthinking',
+        value: '9 TO 5 + OVERTHINKING',
+        receiptValue: '9 TO 5 + OVERTHINKING',
+        chaosWeight: 1,
       },
     ],
   },
@@ -141,50 +155,106 @@ export const HABIT_ROWS: HabitRow[] = [
         id: 'sleep-0',
         label: '8 Hours',
         value: '8 HRS / NIGHT',
-        receiptValue: '8 HRS / NIGHT',
+        receiptValue: 'BEAUTY SLEEP ERA',
         chaosWeight: 0,
       },
       {
         id: 'sleep-1',
         label: 'Revenge Bedtime',
         value: '1:30 AM AVG',
-        receiptValue: '1:30 AM AVG',
+        receiptValue: 'REVENGE BEDTIME',
         chaosWeight: 1,
       },
       {
         id: 'sleep-2',
         label: '3 AM Thinker',
         value: '4.5 HRS / NIGHT',
-        receiptValue: '4.5 HRS / NIGHT',
+        receiptValue: 'VAMPIRE SHIFT',
         chaosWeight: 2,
       },
     ],
   },
   {
-    id: 'love',
-    title: 'Love Life',
-    receiptLabel: 'LOVE LIFE',
+    id: 'life',
+    title: 'Life',
+    receiptLabel: 'LIFE',
     options: [
       {
-        id: 'love-0',
-        label: 'Thriving',
-        value: '100% PEACE',
-        receiptValue: '100% PEACE',
+        id: 'life-0',
+        label: 'Main Character Energy',
+        value: 'MAIN CHARACTER ENERGY',
+        receiptValue: 'MAIN CHARACTER ENERGY',
         chaosWeight: 0,
       },
       {
-        id: 'love-1',
-        label: 'Situationship',
-        value: 'COMPLICATED',
-        receiptValue: 'COMPLICATED',
+        id: 'life-1',
+        label: 'Winging It Daily',
+        value: 'WINGING IT DAILY',
+        receiptValue: 'WINGING IT DAILY',
         chaosWeight: 1,
       },
       {
-        id: 'love-2',
-        label: '404 Not Found',
+        id: 'life-2',
+        label: 'Solo Mode',
         value: 'SOLO MODE',
         receiptValue: 'SOLO MODE',
         chaosWeight: 1,
+      },
+      {
+        id: 'life-3',
+        label: "'On My Way' (In Bed)",
+        value: "'ON MY WAY' (IN BED)",
+        receiptValue: "'ON MY WAY' (IN BED)",
+        chaosWeight: 2,
+      },
+      {
+        id: 'life-4',
+        label: 'Cancelled Plans',
+        value: 'CANCELLED PLANS',
+        receiptValue: 'CANCELLED PLANS',
+        chaosWeight: 2,
+      },
+    ],
+  },
+  {
+    id: 'cravings',
+    title: 'Late Night Cravings',
+    receiptLabel: 'LATE NIGHT CRAVINGS',
+    options: [
+      {
+        id: 'cravings-0',
+        label: 'Diet Starts Tomorrow',
+        value: 'DIET STARTS TOMORROW',
+        receiptValue: 'DIET STARTS TOMORROW',
+        chaosWeight: 1,
+      },
+      {
+        id: 'cravings-1',
+        label: '2 AM Maggi / Biryani',
+        value: '2 AM MAGGI / BIRYANI',
+        receiptValue: '2 AM MAGGI / BIRYANI',
+        chaosWeight: 2,
+      },
+      {
+        id: 'cravings-2',
+        label: 'Swiggy / Zomato VIP',
+        value: 'SWIGGY / ZOMATO VIP',
+        receiptValue: 'SWIGGY / ZOMATO VIP',
+        chaosWeight: 2,
+      },
+      {
+        id: 'cravings-3',
+        label: 'UPI Tap-Happy',
+        value: 'UPI TAP-HAPPY',
+        receiptValue: 'UPI TAP-HAPPY',
+        chaosWeight: 1,
+      },
+      {
+        id: 'cravings-4',
+        label: 'Broke by the 10th',
+        value: 'BROKE BY THE 10TH',
+        receiptValue: 'BROKE BY THE 10TH',
+        chaosWeight: 2,
       },
     ],
   },
@@ -192,11 +262,12 @@ export const HABIT_ROWS: HabitRow[] = [
 
 export const DEFAULT_HABIT_SELECTIONS: Record<string, string> = {
   gym: 'gym-2',
-  reels: 'reels-1',
+  reels: 'reels-2',
   drinks: 'drinks-2',
-  study: 'study-2',
-  sleep: 'sleep-1',
-  love: 'love-2',
+  work: 'work-4',
+  sleep: 'sleep-2',
+  life: 'life-4',
+  cravings: 'cravings-1',
 };
 
 export interface ArchetypeResult {
@@ -205,8 +276,23 @@ export interface ArchetypeResult {
   survivalScore: string;
 }
 
-export const MAX_CHAOS = 10;
+export const MAX_CHAOS = 13;
 export const CUSTOM_HABIT_CHAOS_WEIGHT = 0.5;
+
+function pickOption(rowId: string, selections: Record<string, string>): HabitOption {
+  const row = HABIT_ROWS.find((r) => r.id === rowId);
+  if (!row) {
+    return { id: 'x', label: '', value: '', receiptValue: '', chaosWeight: 0 };
+  }
+  return row.options.find((o) => o.id === selections[rowId]) ?? row.options[0];
+}
+
+function buildAuditNote(selections: Record<string, string>): string {
+  const work = pickOption('work', selections).receiptValue;
+  const life = pickOption('life', selections).receiptValue;
+  const cravings = pickOption('cravings', selections).receiptValue;
+  return `WORK / HUSTLE status: ${work}, LIFE status: ${life}, and LATE NIGHT CRAVINGS filed under ${cravings} — a truly unserious but iconic 2026 audit.`;
+}
 
 export function computeArchetype(
   selections: Record<string, string>,
@@ -214,35 +300,32 @@ export function computeArchetype(
 ): ArchetypeResult {
   let totalChaos = customCount * CUSTOM_HABIT_CHAOS_WEIGHT;
   for (const row of HABIT_ROWS) {
-    const picked =
-      row.options.find((o) => o.id === selections[row.id]) ?? row.options[0];
+    const picked = pickOption(row.id, selections);
     totalChaos += picked.chaosWeight;
   }
 
   const rawScore = 99.9 - (totalChaos / MAX_CHAOS) * 78.5;
   const clampedScore = Math.min(99.9, Math.max(18.5, rawScore));
   const survivalScore = `${clampedScore.toFixed(1)}%`;
+  const auditNote = buildAuditNote(selections);
 
   if (rawScore >= 80) {
     return {
       badge: 'ACTUALLY FUNCTIONAL HUMAN',
-      auditNote:
-        'Suspiciously disciplined year. Auditors checked twice—no major penalties found.',
+      auditNote,
       survivalScore,
     };
   }
   if (rawScore >= 50) {
     return {
       badge: 'BALANCED CHAOS SURVIVOR',
-      auditNote:
-        "Survived 2026 on daily routines, 'just 5 mins' of reels, and last-minute miracles.",
+      auditNote,
       survivalScore,
     };
   }
   return {
     badge: 'CERTIFIED "KAL SE PAKKA" LEGEND',
-    auditNote:
-      'Screen time was high, sleep schedule was optional, and 2027 needs a serious reset.',
+    auditNote,
     survivalScore,
   };
 }

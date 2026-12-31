@@ -103,17 +103,17 @@ export function HeroSection({ billsCount, stampsCount, onOpenBill, onOpenStamp }
                     === 26×27 BILL ===
                   </div>
                   <div className="border-b border-dashed border-[#111111]/40 my-1.5" />
-                  <div className="flex justify-between">
-                    <span>GYM</span>
-                    <span className="font-bold">0 D/WK</span>
+                  <div className="flex justify-between gap-1">
+                    <span className="shrink-0">GYM</span>
+                    <span className="font-bold truncate">0 DAYS (STREAK)</span>
                   </div>
-                  <div className="flex justify-between mt-1">
-                    <span>REELS</span>
-                    <span className="font-bold">420 HRS</span>
+                  <div className="flex justify-between gap-1 mt-1">
+                    <span className="shrink-0">REELS</span>
+                    <span className="font-bold truncate">THUMB MARATHON</span>
                   </div>
-                  <div className="flex justify-between mt-1">
-                    <span>DRINKS</span>
-                    <span className="font-bold">1–2/WK</span>
+                  <div className="flex justify-between gap-1 mt-1">
+                    <span className="shrink-0">CRAVINGS</span>
+                    <span className="font-bold truncate">2 AM BIRYANI</span>
                   </div>
                   <div className="border-b border-dashed border-[#111111]/40 my-1.5" />
                   <CssBarcode compact />
@@ -238,25 +238,25 @@ export function HeroSection({ billsCount, stampsCount, onOpenBill, onOpenStamp }
               </div>
               <div className="border-b border-dashed border-[#111111]/50 my-2.5" />
               <div className="space-y-1.5 text-[10px]">
-                <div className="flex items-end">
-                  <span>GYM / YOGA</span>
+                <div className="flex items-end gap-2">
+                  <span className="shrink-0">WORK / HUSTLE</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold whitespace-nowrap">0 DAYS / WK</span>
+                  <span className="font-bold whitespace-nowrap">9 TO 5 + OVERTHINKING</span>
                 </div>
-                <div className="flex items-end">
-                  <span>REELS</span>
+                <div className="flex items-end gap-2">
+                  <span className="shrink-0">LIFE</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold whitespace-nowrap">1.5 HRS / DAY</span>
+                  <span className="font-bold whitespace-nowrap">CANCELLED PLANS</span>
                 </div>
-                <div className="flex items-end">
-                  <span>DRINKS</span>
+                <div className="flex items-end gap-2">
+                  <span className="shrink-0">CRAVINGS</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold whitespace-nowrap">1–2 NIGHTS / WK</span>
+                  <span className="font-bold whitespace-nowrap">2 AM MAGGI / BIRYANI</span>
                 </div>
-                <div className="flex items-end">
-                  <span>STUDY</span>
+                <div className="flex items-end gap-2">
+                  <span className="shrink-0">REELS</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold whitespace-nowrap">0 MINS / DAY</span>
+                  <span className="font-bold whitespace-nowrap">THUMB MARATHON</span>
                 </div>
               </div>
               <div className="border-b border-dashed border-[#111111]/50 my-2.5" />
