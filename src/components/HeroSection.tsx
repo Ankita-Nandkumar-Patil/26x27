@@ -112,8 +112,8 @@ export function HeroSection({ billsCount, stampsCount, onOpenBill, onOpenStamp }
                     <span className="font-bold truncate">THUMB MARATHON</span>
                   </div>
                   <div className="flex justify-between gap-1 mt-1">
-                    <span className="shrink-0">CRAVINGS</span>
-                    <span className="font-bold truncate">2 AM BIRYANI</span>
+                    <span className="shrink-0">WORK</span>
+                    <span className="font-bold truncate">MEETING SURVIVOR</span>
                   </div>
                   <div className="border-b border-dashed border-[#111111]/40 my-1.5" />
                   <CssBarcode compact />
@@ -249,9 +249,9 @@ export function HeroSection({ billsCount, stampsCount, onOpenBill, onOpenStamp }
                   <span className="font-bold whitespace-nowrap">CANCELLED PLANS</span>
                 </div>
                 <div className="flex items-end gap-2">
-                  <span className="shrink-0">CRAVINGS</span>
+                  <span className="shrink-0">GYM / YOGA</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold whitespace-nowrap">2 AM MAGGI / BIRYANI</span>
+                  <span className="font-bold whitespace-nowrap">0 DAYS (STREAK INTACT)</span>
                 </div>
                 <div className="flex items-end gap-2">
                   <span className="shrink-0">REELS</span>

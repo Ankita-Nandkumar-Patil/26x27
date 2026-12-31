@@ -216,48 +216,6 @@ export const HABIT_ROWS: HabitRow[] = [
       },
     ],
   },
-  {
-    id: 'cravings',
-    title: 'Late Night Cravings',
-    receiptLabel: 'LATE NIGHT CRAVINGS',
-    options: [
-      {
-        id: 'cravings-0',
-        label: 'Diet Starts Tomorrow',
-        value: 'DIET STARTS TOMORROW',
-        receiptValue: 'DIET STARTS TOMORROW',
-        chaosWeight: 1,
-      },
-      {
-        id: 'cravings-1',
-        label: '2 AM Maggi / Biryani',
-        value: '2 AM MAGGI / BIRYANI',
-        receiptValue: '2 AM MAGGI / BIRYANI',
-        chaosWeight: 2,
-      },
-      {
-        id: 'cravings-2',
-        label: 'Swiggy / Zomato VIP',
-        value: 'SWIGGY / ZOMATO VIP',
-        receiptValue: 'SWIGGY / ZOMATO VIP',
-        chaosWeight: 2,
-      },
-      {
-        id: 'cravings-3',
-        label: 'UPI Tap-Happy',
-        value: 'UPI TAP-HAPPY',
-        receiptValue: 'UPI TAP-HAPPY',
-        chaosWeight: 1,
-      },
-      {
-        id: 'cravings-4',
-        label: 'Broke by the 10th',
-        value: 'BROKE BY THE 10TH',
-        receiptValue: 'BROKE BY THE 10TH',
-        chaosWeight: 2,
-      },
-    ],
-  },
 ];
 
 export const DEFAULT_HABIT_SELECTIONS: Record<string, string> = {
@@ -267,7 +225,6 @@ export const DEFAULT_HABIT_SELECTIONS: Record<string, string> = {
   work: 'work-4',
   sleep: 'sleep-2',
   life: 'life-4',
-  cravings: 'cravings-1',
 };
 
 export interface ArchetypeResult {
@@ -276,7 +233,7 @@ export interface ArchetypeResult {
   survivalScore: string;
 }
 
-export const MAX_CHAOS = 13;
+export const MAX_CHAOS = 11;
 export const CUSTOM_HABIT_CHAOS_WEIGHT = 0.5;
 
 function pickOption(rowId: string, selections: Record<string, string>): HabitOption {
@@ -292,7 +249,6 @@ function buildAuditNote(selections: Record<string, string>, rawScore: number): s
   const sleep = pickOption('sleep', selections);
   const work = pickOption('work', selections);
   const gym = pickOption('gym', selections);
-  const cravings = pickOption('cravings', selections);
 
   if (rawScore < 40) {
     return "Survived on caffeine, 2 AM Maggi, and 'kal se pakka' energy. 2027 needs a miracle.";
@@ -300,7 +256,7 @@ function buildAuditNote(selections: Record<string, string>, rawScore: number): s
   if (reels.chaosWeight >= 2 || sleep.chaosWeight >= 2) {
     return 'Sleep was optional, plans were cancelled, and your thumb outworked your gym membership.';
   }
-  if (work.chaosWeight >= 2 || (work.chaosWeight >= 1 && cravings.chaosWeight >= 2)) {
+  if (work.chaosWeight >= 2) {
     return 'Overworked, under-slept, and fueled by bad decisions. Pay the tab and log off.';
   }
   if (rawScore > 70) {
