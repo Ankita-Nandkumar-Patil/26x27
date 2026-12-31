@@ -5,7 +5,7 @@ interface GuillocheHeaderProps {
 
 export function GuillocheHeader({
   compact = false,
-  certNo = '26X27-2027-0101',
+  certNo = '26X27-2027-GUEST',
 }: GuillocheHeaderProps) {
   return (
     <div className="relative w-full bg-[#0D6E6E] text-[#FAF6EB] overflow-hidden border-b-[2px] border-[#0D6E6E]">
@@ -83,41 +83,40 @@ export function GuillocheHeader({
       </svg>
 
       {/* Top micro security strip */}
-      <div className="relative border-b border-[#FFB703]/45 px-3 py-1 flex items-center justify-between font-mono text-[8px] sm:text-[9px] tracking-[0.2em] uppercase text-[#FFB703]">
-        <span>EST. 01 JAN 2027</span>
-        <span className="text-[#FAF6EB]/90">26 × 27 • SECURITY BOND</span>
-      </div>
+      {!compact && (
+        <div className="relative border-b border-[#FFB703]/45 px-3 py-1 flex items-center justify-between gap-2 font-mono text-[8px] sm:text-[9px] tracking-[0.15em] uppercase text-[#FFB703]">
+          <span className="whitespace-nowrap">EST. 01 JAN 2027</span>
+          <span className="whitespace-nowrap text-[#FAF6EB]/90">26 × 27 • SECURITY BOND</span>
+        </div>
+      )}
 
       {/* Main Banner Typography */}
       <div
-        className={`relative text-center px-3 ${compact ? 'py-2' : 'pt-3 pb-2.5'}`}
+        className={`relative flex flex-col items-center justify-center text-center ${
+          compact ? 'px-2 py-2 gap-1' : 'py-5 px-4 gap-2'
+        }`}
       >
-        <div className="flex items-center justify-center gap-2">
-          <span className="h-[1px] w-6 bg-[#FFB703]" />
-          <span
-            className={`font-mono font-bold tracking-[0.18em] uppercase text-[#FFB703] ${
-              compact ? 'text-[8px]' : 'text-[9.5px] sm:text-[10px]'
-            }`}
-          >
-            NON-JUDICIAL NOVELTY BOND
-          </span>
-          <span className="h-[1px] w-6 bg-[#FFB703]" />
-        </div>
-        <h3
-          className={`font-bold tracking-[0.06em] uppercase text-[#FAF6EB] mt-0.5 leading-snug ${
-            compact ? 'text-[11px]' : 'text-[13px] sm:text-[15px]'
+        <div
+          className={`whitespace-nowrap font-mono font-bold uppercase text-[#FFB703] ${
+            compact
+              ? 'text-[7.5px] tracking-[0.14em]'
+              : 'text-[10px] sm:text-xs tracking-[0.2em]'
           }`}
         >
-          NON-JUDICIAL NOVELTY BOND • 2027 PAKKA PROMISE
+          — OFFICIAL NOVELTY BOND —
+        </div>
+        <h3
+          className={`whitespace-nowrap font-extrabold tracking-wider text-white text-center uppercase leading-tight ${
+            compact ? 'text-[11px]' : 'text-base sm:text-xl'
+          }`}
+        >
+          2027 PAKKA PROMISE
         </h3>
 
         {/* Stamped Serial Number Box */}
         {!compact && (
-          <div className="mt-2.5 flex justify-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#FAF6EB] text-[#0D6E6E] border border-[#FFB703] shadow-[2px_2px_0px_rgba(17,17,17,0.45)] font-mono text-[9.5px] sm:text-[10px] font-bold tracking-[0.14em] uppercase">
-              <span>CERT NO:</span>
-              <span className="text-[#111111]">{certNo}</span>
-            </div>
+          <div className="whitespace-nowrap inline-block max-w-full overflow-hidden text-ellipsis px-3 py-1 text-[10px] sm:text-xs font-mono font-bold bg-[#FAF6EB] text-[#0D6E6E] border border-[#FFB703] shadow-[2px_2px_0px_rgba(17,17,17,0.45)] tracking-wider uppercase">
+            CERT NO: {certNo}
           </div>
         )}
       </div>

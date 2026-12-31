@@ -331,10 +331,7 @@ export const SELF_PENALTY_PRESETS = [
 ] as const;
 
 export function makeCertNo(rawName: string): string {
-  const cleaned = rawName
-    .trim()
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, '')
-    .slice(0, 8);
-  return `26X27-2027-0101-${cleaned || 'GUEST'}`;
+  const compactName =
+    (rawName || 'GUEST').trim().slice(0, 10).toUpperCase() || 'GUEST';
+  return `26X27-2027-${compactName}`;
 }

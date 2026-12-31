@@ -175,10 +175,10 @@ function StampCertificateCard({
           <div className="relative z-10 space-y-4">
             {/* Meta row */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] border-b border-dashed border-[#0D6E6E]/45 pb-2">
-              <div className="text-[#0D6E6E] font-bold tracking-wider">
+              <div className="whitespace-nowrap text-[#0D6E6E] font-bold tracking-wider">
                 EXECUTED: <span className="text-[#111111]">31 DEC 2026</span>
               </div>
-              <div className="px-1.5 py-0.5 bg-[#0D6E6E]/10 border border-[#0D6E6E]/45 text-[#0D6E6E] font-bold text-[9.5px] tracking-wider">
+              <div className="whitespace-nowrap text-[10px] sm:text-xs px-2.5 py-1 bg-[#0D6E6E]/10 border border-[#0D6E6E]/45 text-[#0D6E6E] font-bold tracking-wider">
                 {witnessPending ? 'AWAITING CO-SIGN' : 'VERIFIED BOND'}
               </div>
             </div>
@@ -674,7 +674,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
 
         {/* Dedicated Offscreen 540x960 (1080x1920 @2x) 9:16 Story Poster Export Frame */}
         <StoryPosterFrame ref={storyExportRef} scale={includeNominations ? 0.88 : 0.96}>
-          <div className="w-[460px]">
+          <div className="w-[440px] shrink-0" style={{ width: 440 }}>
             <StampCertificateCard
               certNo={certNo}
               displayName={displayName}
@@ -1201,7 +1201,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
 
       {/* Dedicated Offscreen 540x960 (1080x1920 @2x) 9:16 Story Poster Export Frame */}
       <StoryPosterFrame ref={storyExportRef} scale={includeNominations ? 0.86 : 0.94}>
-        <div className="w-[460px]">
+        <div className="w-[440px] shrink-0" style={{ width: 440 }}>
           <StampCertificateCard
             certNo={certNo}
             displayName={displayName}
