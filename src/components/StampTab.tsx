@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   Download,
-  Eye,
   MessageCircle,
   Send,
   Stamp,
@@ -519,18 +518,6 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
     const url = buildWitnessUrl('0');
     const message = `🚨 OFFICIAL 2027 DARE (26×27) 🚨\n\nI just put ${activeStake} on the line that I will ${activePromise} until 01 Feb 2027.\n\n${displayWitnessTitle}, you're my official Witness—tap below to slam your stamp on this bond (if you dare) 👇\n${url}`;
     openWhatsAppText(message);
-  };
-
-  const handlePreviewWitnessLink = () => {
-    setMode('witness');
-    setWitnessSigned('0');
-    updateBrowserUrl('0');
-    setTimeout(() => {
-      certSectionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }, 60);
   };
 
   const handleSlamWitnessStamp = () => {
@@ -1112,14 +1099,14 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
                 </span>
               </motion.button>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={handlePreviewWitnessLink}
                 className="cursor-pointer w-full py-1.5 text-center font-mono text-[11px] font-bold text-[#0D6E6E] hover:text-[#111111] flex items-center justify-center gap-1.5 underline underline-offset-2"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Preview Witness Link</span>
-              </button>
+              </button> */}
 
               <motion.button
                 type="button"
