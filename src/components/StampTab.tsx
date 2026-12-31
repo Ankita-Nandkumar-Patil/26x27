@@ -32,7 +32,10 @@ import { StoryPosterFrame } from './StoryPosterFrame';
 interface StampTabProps {
   name: string;
   onNameChange: (val: string) => void;
-  onStampCreated?: () => void;
+  onStampCreated?: (goal?: string) => void;
+  onWitnessSigned?: (promisor: string, witness: string) => void;
+  onWhatsAppShare?: () => void;
+  onStoryDownload?: (includeNominations: boolean) => void;
 }
 
 type PactMode = 'witness' | 'self';
@@ -353,7 +356,14 @@ function StampCertificateCard({
   );
 }
 
-export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) {
+export function StampTab({
+  name,
+  onNameChange,
+  onStampCreated,
+  onWitnessSigned,
+  onWhatsAppShare,
+  onStoryDownload,
+}: StampTabProps) {
   const [initialParams] = useState(readInitialStampParams);
 
   const [selectedPromise, setSelectedPromise] = useState<string>(() => {
@@ -503,7 +513,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
   const handleStampPact = () => {
     setHasStamped(true);
     setStampKey((k) => k + 1);
-    onStampCreated?.();
+    onStampCreated?.(activePromise);
     playStampSlam();
     fireConfetti();
     setTimeout(() => {
@@ -515,12 +525,14 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
   };
 
   const handleSendToWitness = () => {
+    onWhatsAppShare?.();
     const url = buildWitnessUrl('0');
     const message = `🚨 OFFICIAL 2027 DARE (26×27) 🚨\n\nI just put ${activeStake} on the line that I will ${activePromise} until 01 Feb 2027.\n\n${displayWitnessTitle}, you're my official Witness—tap below to slam your stamp on this bond (if you dare) 👇\n${url}`;
     openWhatsAppText(message);
   };
 
   const handleSlamWitnessStamp = () => {
+    onWitnessSigned?.(displayName, displayWitness);
     setHasStamped(true);
     setStampKey((k) => k + 1);
     onStampCreated?.();
@@ -531,6 +543,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
   };
 
   const handleSendSignedBack = async () => {
+    onWhatsAppShare?.();
     setSharing(true);
     const url = buildWitnessUrl('1');
     const message = `✅ STAMPED! ${displayWitnessTitle} officially co-signed ${name.trim() || 'Rohan'}'s 2027 promise ("${activePromise}") on 26×27. Stake: ${activeStake}. View the signed e-Stamp 👇 ${url}`;
@@ -539,6 +552,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
   };
 
   const performDownloadStory = async (withNominations: boolean) => {
+    onStoryDownload?.(withNominations);
     setIncludeNominations(withNominations);
     setShowNominationModal(false);
     setExporting(true);
@@ -558,6 +572,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
   };
 
   const handleShareWhatsApp = async () => {
+    onWhatsAppShare?.();
     setSharing(true);
     const shareUrl = `${SITE_URL}/?tab=stamp`;
     const message =

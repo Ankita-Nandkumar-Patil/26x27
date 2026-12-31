@@ -6,6 +6,7 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { StampTab } from './components/StampTab';
 import { fetchInitialCounts, getInitialCounts, hitCounter } from './utils/fomo';
+import { trackSheetEvent } from './utils/tracker';
 
 type TabKey = 'bill' | 'stamp';
 
@@ -23,6 +24,10 @@ export function App() {
   const workspaceRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    trackSheetEvent('page_visit', window.location.search || 'direct');
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     void fetchInitialCounts().then((counts) => {
       if (!mounted) return;
@@ -34,18 +39,37 @@ export function App() {
     };
   }, []);
 
-  const handleBillPrint = () => {
+  const handleBillPrint = (survivalScore: string) => {
+    trackSheetEvent('cta_print_bill', survivalScore);
     setBillsCount((prev) => prev + 1);
     void hitCounter('bill').then((value) => {
       if (value !== null) setBillsCount(value);
     });
   };
 
-  const handleStampCreated = () => {
+  const handleStampCreated = (goal?: string) => {
+    if (goal !== undefined) {
+      trackSheetEvent('cta_create_stamp', goal);
+    }
     setStampsCount((prev) => prev + 1);
     void hitCounter('stamp').then((value) => {
       if (value !== null) setStampsCount(value);
     });
+  };
+
+  const handleWitnessSigned = (promisor: string, witness: string) => {
+    trackSheetEvent('cta_witness_signed', `${promisor} x ${witness}`);
+  };
+
+  const handleWhatsAppShare = () => {
+    trackSheetEvent('cta_whatsapp_share', activeTab);
+  };
+
+  const handleStoryDownload = (includeNominations: boolean) => {
+    trackSheetEvent(
+      'cta_story_download',
+      includeNominations ? 'with_tags' : 'clean'
+    );
   };
 
   useEffect(() => {
@@ -164,6 +188,8 @@ export function App() {
                       onNameChange={setUserName}
                       onPrint={handleBillPrint}
                       onGoToStamp={() => switchToTab('stamp', true)}
+                      onWhatsAppShare={handleWhatsAppShare}
+                      onStoryDownload={handleStoryDownload}
                     />
                   </motion.div>
                 ) : (
@@ -178,6 +204,9 @@ export function App() {
                       name={userName}
                       onNameChange={setUserName}
                       onStampCreated={handleStampCreated}
+                      onWitnessSigned={handleWitnessSigned}
+                      onWhatsAppShare={handleWhatsAppShare}
+                      onStoryDownload={handleStoryDownload}
                     />
                   </motion.div>
                 )}

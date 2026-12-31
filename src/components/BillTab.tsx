@@ -25,8 +25,10 @@ import { StoryPosterFrame } from './StoryPosterFrame';
 interface BillTabProps {
   name: string;
   onNameChange: (val: string) => void;
-  onPrint?: () => void;
+  onPrint?: (survivalScore: string) => void;
   onGoToStamp: () => void;
+  onWhatsAppShare?: () => void;
+  onStoryDownload?: (includeNominations: boolean) => void;
 }
 
 const SPRING_BUTTON = { type: 'spring' as const, stiffness: 420, damping: 26 };
@@ -124,7 +126,14 @@ function ReceiptCard({ displayName, partnerName, archetype, lineItems }: Receipt
   );
 }
 
-export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabProps) {
+export function BillTab({
+  name,
+  onNameChange,
+  onPrint,
+  onGoToStamp,
+  onWhatsAppShare,
+  onStoryDownload,
+}: BillTabProps) {
   const [selections, setSelections] = useState<Record<string, string>>(
     DEFAULT_HABIT_SELECTIONS
   );
@@ -200,7 +209,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
   const handlePrint = () => {
     setHasPrinted(true);
     setPrintKey((k) => k + 1);
-    onPrint?.();
+    onPrint?.(archetype.survivalScore);
     playReceiptTick();
     setTimeout(() => {
       receiptSectionRef.current?.scrollIntoView({
@@ -211,6 +220,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
   };
 
   const performDownloadStory = async (withNominations: boolean) => {
+    onStoryDownload?.(withNominations);
     setIncludeNominations(withNominations);
     setShowNominationModal(false);
     setExporting(true);
@@ -231,6 +241,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
   };
 
   const handleShareWhatsApp = async () => {
+    onWhatsAppShare?.();
     setSharing(true);
     const shareUrl = SITE_URL;
     const message = displayPartner
