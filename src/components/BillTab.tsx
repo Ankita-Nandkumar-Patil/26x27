@@ -49,13 +49,13 @@ function ReceiptCard({ displayName, partnerName, archetype, lineItems }: Receipt
   return (
     <div className="w-full drop-shadow-[4px_4px_0px_#111111]">
       <div className="receipt-zig-top" />
-      <article className="thermal-paper px-4 sm:px-5 py-5 border-x border-[#111111]/15 text-[#111111]">
+      <article className="thermal-paper px-5 py-5 border-x border-[#111111]/15 text-[#111111]">
         {/* Header */}
         <div className="text-center">
-          <div className="font-bold text-sm sm:text-base tracking-wider">
+          <div className="font-bold text-[15px] sm:text-base tracking-wider leading-tight whitespace-nowrap">
             === 26 × 27 : 2026 BILL ===
           </div>
-          <div className="text-[10px] tracking-wide opacity-75 mt-1">
+          <div className="text-[10px] tracking-wide opacity-75 mt-1.5 whitespace-nowrap">
             FINAL BILLING • 31 DEC 2026 • 23:59 IST
           </div>
         </div>
@@ -63,27 +63,27 @@ function ReceiptCard({ displayName, partnerName, archetype, lineItems }: Receipt
         <div className="border-b border-dashed border-[#111111]/55 my-3" />
 
         {/* Customer + Dynamic Archetype */}
-        <div className="text-center space-y-2">
-          <div className="text-[11px] font-bold tracking-wider">
-            CUSTOMER: <span className="underline">{displayName}</span>
+        <div className="text-center space-y-2.5">
+          <div className="text-[11px] sm:text-xs font-bold tracking-wider leading-tight">
+            CUSTOMER: <span className="underline break-words">{displayName}</span>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#111111] text-[#FFB703] text-[10px] sm:text-[10.5px] font-bold tracking-wide">
+          <div className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 bg-[#111111] text-[#FFB703] text-[9.5px] sm:text-[10px] font-bold tracking-[0.01em] max-w-full leading-none text-center overflow-hidden">
             <Sparkles className="w-3 h-3 shrink-0" />
-            <span>{archetype.badge}</span>
+            <span className="whitespace-nowrap">{archetype.badge}</span>
           </div>
         </div>
 
         <div className="border-b border-dashed border-[#111111]/55 my-3.5" />
 
         {/* Line Items */}
-        <div className="space-y-2 text-[11px] sm:text-[11.5px]">
+        <div className="space-y-2.5 text-[11px] sm:text-[12px] leading-tight">
           {lineItems.map((item) => (
-            <div key={item.id} className="flex items-end w-full">
-              <span className="shrink-0 max-w-[60%] truncate">
+            <div key={item.id} className="flex items-end w-full gap-2 min-w-0">
+              <span className="flex-1 min-w-0 truncate">
                 1x {item.label}
               </span>
               <span className="dotted-leader" />
-              <span className="shrink-0 font-bold text-right">
+              <span className="shrink-0 whitespace-nowrap font-bold text-right">
                 {item.value}
               </span>
             </div>
@@ -93,15 +93,15 @@ function ReceiptCard({ displayName, partnerName, archetype, lineItems }: Receipt
         <div className="border-b-2 border-dashed border-[#111111] my-3.5" />
 
         {/* Net Survival Score */}
-        <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-          <span>NET SURVIVAL SCORE:</span>
-          <span className="bg-[#FFB703] px-1.5 py-0.5 border border-[#111111]">
+        <div className="flex items-center justify-between gap-3 text-[12px] sm:text-sm font-bold leading-tight">
+          <span className="shrink-0 whitespace-nowrap">NET SURVIVAL SCORE:</span>
+          <span className="bg-[#FFB703] px-2 py-1 border border-[#111111] shrink-0 whitespace-nowrap">
             {archetype.survivalScore}
           </span>
         </div>
 
         {/* Dynamic Witty Audit Note */}
-        <div className="mt-3 p-2.5 bg-[#F3EFE4] border border-dashed border-[#111111]/50 text-[10.5px] leading-relaxed">
+        <div className="mt-3 p-3 bg-[#F3EFE4] border border-dashed border-[#111111]/50 text-[10.5px] sm:text-[11px] leading-relaxed">
           <span className="font-bold">AUDIT NOTE: </span>
           {auditNote}
         </div>
@@ -109,13 +109,13 @@ function ReceiptCard({ displayName, partnerName, archetype, lineItems }: Receipt
         {/* Barcode */}
         <div className="mt-4 pt-1">
           <CssBarcode />
-          <div className="text-center text-[9.5px] tracking-[0.2em] opacity-70 mt-1">
+          <div className="text-center text-[10px] tracking-[0.2em] opacity-70 mt-1.5">
             26X27-3112-2026-IST
           </div>
         </div>
 
         {/* Footer */}
-        <div className="mt-3 text-center text-[11px] font-bold tracking-wider">
+        <div className="mt-3 text-center text-[11px] font-bold tracking-wider whitespace-nowrap">
           *** NO REFUNDS ON 2026 ***
         </div>
       </article>
@@ -374,7 +374,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
                       type="text"
                       value={customName}
                       onChange={(e) => setCustomName(e.target.value)}
-                      placeholder="e.g., Maggi Plates"
+                      placeholder="Habit Name (e.g., Maggi)"
                       maxLength={24}
                       className="brutal-input px-2.5 py-2 text-xs font-bold placeholder:text-[#111111]/40 placeholder:font-medium"
                     />
@@ -385,7 +385,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') handleAddCustom();
                       }}
-                      placeholder="e.g., 42 bowls"
+                      placeholder="Daily/Weekly Vibe"
                       maxLength={18}
                       className="brutal-input px-2.5 py-2 text-xs font-bold placeholder:text-[#111111]/40 placeholder:font-medium"
                     />
@@ -425,9 +425,9 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
         ref={receiptSectionRef}
         className="lg:col-span-7 lg:sticky lg:top-6 pt-1 lg:pt-0"
       >
-        <div className="max-w-md mx-auto">
+        <div className="max-w-[30rem] mx-auto">
           {/* Printer slot bar */}
-          <div className="mx-auto w-[96%] h-4 bg-[#111111] rounded-t-md border-2 border-[#111111] flex items-center justify-center px-4 relative z-10">
+          <div className="mx-auto w-[98%] h-4 bg-[#111111] rounded-t-md border-2 border-[#111111] flex items-center justify-center px-4 relative z-10">
             <div className="w-full h-1.5 bg-[#2A2A2A] rounded-full" />
           </div>
 
@@ -441,7 +441,7 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
             }
             animate={{ clipPath: 'inset(0 0 0% 0)', y: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto w-[94%]"
+            className="mx-auto w-[97%]"
           >
             <div className="py-2 flex flex-col items-center">
               <ReceiptCard
@@ -519,16 +519,16 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
         scale={
           includeNominations
             ? lineItems.length > 8
-              ? 0.74
+              ? 0.84
               : lineItems.length > 6
-                ? 0.82
-                : 0.92
+                ? 0.92
+                : 0.98
             : lineItems.length > 8
-              ? 0.86
-              : 0.96
+              ? 0.94
+              : 1
         }
       >
-        <div className="w-[420px]">
+        <div className="w-[488px]">
           <ReceiptCard
             displayName={displayName}
             partnerName={displayPartner}
@@ -536,15 +536,15 @@ export function BillTab({ name, onNameChange, onPrint, onGoToStamp }: BillTabPro
             lineItems={lineItems}
           />
           {includeNominations && (
-            <div className="mt-4 border-2 border-[#111111] bg-[#FAF6EB] shadow-[4px_4px_0px_#111111] p-3 text-[#111111]">
-              <div className="font-mono text-[10px] font-bold tracking-wider text-center uppercase mb-2.5">
-                Nominate 3 friends to settle their 2026 bill 👇
+            <div className="mt-3 border-2 border-[#111111] bg-[#FAF6EB] shadow-[4px_4px_0px_#111111] p-3 text-[#111111]">
+              <div className="font-mono text-[10px] font-bold tracking-wider text-center uppercase mb-2.5 whitespace-nowrap">
+                NOMINATE 3 FRIENDS TO SETTLE THEIR 2026 BILL 👇
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {['@________', '@________', '@________'].map((slot, i) => (
                   <div
                     key={i}
-                    className="h-8 border-2 border-dashed border-[#111111] bg-white flex items-center justify-center font-mono text-[10px] font-bold text-[#111111]/60"
+                    className="h-8 border-2 border-dashed border-[#111111] bg-white flex items-center justify-center font-mono text-[10px] font-bold text-[#111111]/60 whitespace-nowrap"
                   >
                     {slot}
                   </div>

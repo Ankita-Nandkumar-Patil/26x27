@@ -85,12 +85,12 @@ function StampCertificateCard({
   animateStamp = true,
 }: StampCertificateCardProps) {
   return (
-    <article className="relative w-full bond-paper border-[3px] border-[#0D6E6E] shadow-[5px_5px_0px_#111111] overflow-hidden">
+    <article className="relative w-full bond-paper border-[3px] border-[#1B4332] shadow-[5px_5px_0px_#111111] overflow-hidden">
       <GuillocheHeader certNo={certNo} />
 
       {/* Outer frame padding + Inner 1px pinstripe ornamental border */}
       <div className="p-2.5 sm:p-3.5">
-        <div className="relative border border-[#0D6E6E] p-3.5 sm:p-4 space-y-4 font-mono text-[#111111] overflow-hidden">
+        <div className="relative border border-[#0D6E6E] outline outline-1 outline-offset-2 outline-[#1B4332] p-3.5 sm:p-4 space-y-4 font-mono text-[#111111] overflow-hidden">
           {/* Corner diamond ornaments on inner pinstripe frame */}
           <span
             aria-hidden="true"
@@ -631,7 +631,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
             className="brutal-btn cursor-pointer w-full py-4 px-5 bg-[#D90429] text-white font-bold text-base sm:text-lg tracking-wider uppercase flex items-center justify-center gap-2.5"
           >
             <Stamp className="w-5 h-5 stroke-[2.5]" />
-            <span>SLAM WITNESS STAMP</span>
+            <span>STAMP &amp; WITNESS THIS PROMISE</span>
           </motion.button>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -705,7 +705,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
             {includeNominations && (
               <div className="mt-4 border-2 border-[#0D6E6E] bg-[#FAF6EB] shadow-[4px_4px_0px_#111111] p-3 text-[#111111]">
                 <div className="font-mono text-[10px] font-bold tracking-wider text-center uppercase mb-2.5">
-                  Nominate 3 friends to settle their 2026 bill 👇
+                  NOMINATE 3 FRIENDS TO SETTLE THEIR 2026 BILL 👇
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {['@________', '@________', '@________'].map((slot, i) => (
@@ -1232,7 +1232,7 @@ export function StampTab({ name, onNameChange, onStampCreated }: StampTabProps) 
           {includeNominations && (
             <div className="mt-4 border-2 border-[#0D6E6E] bg-[#FAF6EB] shadow-[4px_4px_0px_#111111] p-3 text-[#111111]">
               <div className="font-mono text-[10px] font-bold tracking-wider text-center uppercase mb-2.5">
-                Nominate 3 friends to settle their 2026 bill 👇
+                NOMINATE 3 FRIENDS TO SETTLE THEIR 2026 BILL 👇
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {['@________', '@________', '@________'].map((slot, i) => (

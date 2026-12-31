@@ -104,16 +104,16 @@ export function HeroSection({ billsCount, stampsCount, onOpenBill, onOpenStamp }
                   </div>
                   <div className="border-b border-dashed border-[#111111]/40 my-1.5" />
                   <div className="flex justify-between">
-                    <span>GYM SKIP</span>
-                    <span className="font-bold">38 WKS</span>
+                    <span>GYM</span>
+                    <span className="font-bold">0 D/WK</span>
                   </div>
                   <div className="flex justify-between mt-1">
                     <span>REELS</span>
                     <span className="font-bold">420 HRS</span>
                   </div>
                   <div className="flex justify-between mt-1">
-                    <span>CHAI</span>
-                    <span className="font-bold">1,400+</span>
+                    <span>DRINKS</span>
+                    <span className="font-bold">1–2/WK</span>
                   </div>
                   <div className="border-b border-dashed border-[#111111]/40 my-1.5" />
                   <CssBarcode compact />
@@ -232,37 +232,37 @@ export function HeroSection({ billsCount, stampsCount, onOpenBill, onOpenStamp }
                 31 DEC 2026 • 23:59 IST
               </div>
               <div className="text-center mt-2">
-                <span className="inline-block px-2 py-0.5 bg-[#111111] text-[#FFB703] text-[8.5px] font-bold tracking-wide">
-                  KAL SE PAKKA ATHLETE
+                <span className="inline-block px-2 py-0.5 bg-[#111111] text-[#FFB703] text-[8.5px] font-bold tracking-wide whitespace-nowrap">
+                  CERTIFIED "KAL SE PAKKA" LEGEND
                 </span>
               </div>
               <div className="border-b border-dashed border-[#111111]/50 my-2.5" />
               <div className="space-y-1.5 text-[10px]">
                 <div className="flex items-end">
-                  <span>GYM SKIP</span>
+                  <span>GYM / YOGA</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold">38 WKS</span>
+                  <span className="font-bold whitespace-nowrap">0 DAYS / WK</span>
                 </div>
                 <div className="flex items-end">
                   <span>REELS</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold">420 HRS</span>
+                  <span className="font-bold whitespace-nowrap">1.5 HRS / DAY</span>
                 </div>
                 <div className="flex items-end">
-                  <span>CHAI FUEL</span>
+                  <span>DRINKS</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold">1,400+</span>
+                  <span className="font-bold whitespace-nowrap">1–2 NIGHTS / WK</span>
                 </div>
                 <div className="flex items-end">
-                  <span>STUDY TABS</span>
+                  <span>STUDY</span>
                   <span className="dotted-leader" />
-                  <span className="font-bold">47 OPEN</span>
+                  <span className="font-bold whitespace-nowrap">0 MINS / DAY</span>
                 </div>
               </div>
               <div className="border-b border-dashed border-[#111111]/50 my-2.5" />
               <div className="flex justify-between font-bold text-[10.5px] mb-2.5">
                 <span>SURVIVAL SCORE</span>
-                <span className="text-[#0D6E6E]">99.9%</span>
+                <span className="text-[#0D6E6E]">37.1%</span>
               </div>
               <CssBarcode compact />
               <div className="text-center text-[8px] font-bold mt-2 tracking-wider opacity-75">

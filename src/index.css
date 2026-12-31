@@ -108,15 +108,15 @@ body {
 
 /* Dotted leader line for thermal receipts */
 .dotted-leader {
-  flex: 1 1 auto;
+  flex: 0 1 24px;
   border-bottom: 1.5px dotted rgba(17, 17, 17, 0.45);
-  margin: 0 6px 4px 6px;
-  min-width: 16px;
+  margin: 0 4px 4px 4px;
+  min-width: 10px;
 }
 
 /* Warm cream textured Indian Non-Judicial e-Stamp bond paper */
 .bond-paper {
-  background-color: #FAF6EB;
+  background-color: #F5F1E6;
   background-image:
     radial-gradient(rgba(13, 110, 110, 0.045) 1px, transparent 0),
     linear-gradient(180deg, rgba(13, 110, 110, 0.035) 0%, transparent 18%, transparent 82%, rgba(13, 110, 110, 0.04) 100%);
