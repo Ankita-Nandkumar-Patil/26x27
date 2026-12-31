@@ -287,11 +287,29 @@ function pickOption(rowId: string, selections: Record<string, string>): HabitOpt
   return row.options.find((o) => o.id === selections[rowId]) ?? row.options[0];
 }
 
-function buildAuditNote(selections: Record<string, string>): string {
-  const work = pickOption('work', selections).receiptValue;
-  const life = pickOption('life', selections).receiptValue;
-  const cravings = pickOption('cravings', selections).receiptValue;
-  return `WORK / HUSTLE status: ${work}, LIFE status: ${life}, and LATE NIGHT CRAVINGS filed under ${cravings} — a truly unserious but iconic 2026 audit.`;
+function buildAuditNote(selections: Record<string, string>, rawScore: number): string {
+  const reels = pickOption('reels', selections);
+  const sleep = pickOption('sleep', selections);
+  const work = pickOption('work', selections);
+  const gym = pickOption('gym', selections);
+  const cravings = pickOption('cravings', selections);
+
+  if (rawScore < 40) {
+    return "Survived on caffeine, 2 AM Maggi, and 'kal se pakka' energy. 2027 needs a miracle.";
+  }
+  if (reels.chaosWeight >= 2 || sleep.chaosWeight >= 2) {
+    return 'Sleep was optional, plans were cancelled, and your thumb outworked your gym membership.';
+  }
+  if (work.chaosWeight >= 2 || (work.chaosWeight >= 1 && cravings.chaosWeight >= 2)) {
+    return 'Overworked, under-slept, and fueled by bad decisions. Pay the tab and log off.';
+  }
+  if (rawScore > 70) {
+    return "Suspiciously disciplined for 2026. Either you're lying on this receipt or ready for 2027.";
+  }
+  if (gym.chaosWeight >= 2) {
+    return 'Zero gym days, elite excuse-making, and questionable 2 AM cravings. Classic 2026 behavior.';
+  }
+  return 'Chaotic vibes, selective effort, and premium excuses. Classic 2026 behavior.';
 }
 
 export function computeArchetype(
@@ -307,7 +325,7 @@ export function computeArchetype(
   const rawScore = 99.9 - (totalChaos / MAX_CHAOS) * 78.5;
   const clampedScore = Math.min(99.9, Math.max(18.5, rawScore));
   const survivalScore = `${clampedScore.toFixed(1)}%`;
-  const auditNote = buildAuditNote(selections);
+  const auditNote = buildAuditNote(selections, rawScore);
 
   if (rawScore >= 80) {
     return {
